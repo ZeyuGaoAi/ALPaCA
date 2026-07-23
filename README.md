@@ -2,6 +2,16 @@
 
 Training, evaluation and demonstration code for ALPaCA (Adapting Llama for Pathology Context Analysis), a slide-level vision-language model for whole-slide-image question answering.
 
+![Study overview](figures/figure1.png)
+
+## Citation
+
+If you use this code or the accompanying model checkpoint, please cite:
+
+> Gao, Z. *et al.* ALPaCA: Adapting Llama for Pathology Context Analysis to enable slide-level question answering. *medRxiv* 2025.04.22.25326190 (2025). https://doi.org/10.1101/2025.04.22.25326190
+
+Preprint: [https://www.medrxiv.org/content/10.1101/2025.04.22.25326190v1](https://www.medrxiv.org/content/10.1101/2025.04.22.25326190v1)
+
 ## Scope and licensing
 
 This repository contains author-developed code only and is released under the [MIT License](LICENSE). It does not include model checkpoints, base-model weights, raw whole-slide images, extracted patch features, GMM prototypes or curated datasets.
