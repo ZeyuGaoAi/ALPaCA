@@ -6,7 +6,7 @@ Training, evaluation and demonstration code for ALPaCA (Adapting Llama for Patho
 
 ## Scope and licensing
 
-This repository contains author-developed code only and is released under the [MIT License](LICENSE). It does not include model checkpoints, base-model weights, raw whole-slide images, extracted patch features, GMM prototypes or curated datasets.
+The author-developed ALPaCA code in this repository is released under the [MIT License](LICENSE). The bundled third-party Prov-GigaPath and TorchScale source components remain subject to their respective licences; see [Third-party notices](THIRD_PARTY_NOTICES.md).
 
 The fine-tuned checkpoint, **Llama-slideQA**, is available separately at [CNX-PathLLM/Llama-slideQA](https://huggingface.co/CNX-PathLLM/Llama-slideQA). It is subject to the [Llama 3.1 Community License](https://github.com/meta-llama/llama-models/blob/main/models/llama3_1/LICENSE), including its applicable use and redistribution conditions. Users must separately obtain access to the `meta-llama/Llama-3.1-8B-Instruct` base model under Meta's applicable terms.
 
@@ -18,10 +18,9 @@ Create a Python 3.10 environment and install PyTorch appropriate to the local CU
 
 ```bash
 pip install -r requirements.txt
-pip install git+https://github.com/prov-gigapath/prov-gigapath.git
 ```
 
-The second command installs Prov-GigaPath and its TorchScale dependency. They are external dependencies and are not redistributed in this repository; please follow their respective licence terms.
+The required Prov-GigaPath and TorchScale source components are included in this repository. Please follow their respective licence terms.
 
 ## Data and model assets
 
@@ -29,7 +28,10 @@ The following resources are hosted separately from this code repository:
 
 | Resource | Access |
 | --- | --- |
-| General ALPaCA checkpoint (`Llama-slideQA.bin`) and GMM prototypes | [CNX-PathLLM/Llama-slideQA](https://huggingface.co/CNX-PathLLM/Llama-slideQA) |
+| General ALPaCA checkpoint (`Llama-slideQA.bin`) | [CNX-PathLLM/Llama-slideQA](https://huggingface.co/CNX-PathLLM/Llama-slideQA) |
+| GMM prototypes | `GMM_feature_extraction/GTEx-TCGA-prototypes/` in this repository |
+| Three-scale CONCH feature example for the GMM demo | `GMM_feature_extraction/src/data/` in this repository |
+| TCGA and GTEx slide metadata used by the original scripts | `dataset_csv/` in this repository |
 | Sample pre-extracted CONCH features for the demonstration workflow | [CNX-PathLLM/Llama-slideQA-Sample-Features](https://huggingface.co/datasets/CNX-PathLLM/Llama-slideQA-Sample-Features) |
 | General Slide-Caption: TCGA | [CNX-PathLLM/TCGA-WSI-Description-4onew](https://huggingface.co/datasets/CNX-PathLLM/TCGA-WSI-Description-4onew) |
 | General Slide-Caption: GTEx | [CNX-PathLLM/GTEx-WSI-Description](https://huggingface.co/datasets/CNX-PathLLM/GTEx-WSI-Description) |
@@ -40,9 +42,9 @@ The following resources are hosted separately from this code repository:
 | Specific Slide-QA (Breast) | [CNX-PathLLM/TCGA-BRCA-Details-CloseQA](https://huggingface.co/datasets/CNX-PathLLM/TCGA-BRCA-Details-CloseQA) and [CNX-PathLLM/TCGA-BRCA-Details-OpenQA](https://huggingface.co/datasets/CNX-PathLLM/TCGA-BRCA-Details-OpenQA) |
 | Specific Slide-QA (Morphology) | [CNX-PathLLM/PathChat-CloseQA-Balanced](https://huggingface.co/datasets/CNX-PathLLM/PathChat-CloseQA-Balanced) and [CNX-PathLLM/PathChat-OpenQA](https://huggingface.co/datasets/CNX-PathLLM/PathChat-OpenQA) |
 
-The raw TCGA material is available through the [NCI Genomic Data Commons](https://portal.gdc.cancer.gov/), and GTEx source material is available through the [GTEx Portal](https://gtexportal.org/home/). Access to the original source data is subject to the relevant data-provider terms and any applicable institutional restrictions. This repository does not redistribute raw whole-slide images, pathology reports or notes, derived patch features, GMM prototypes or model checkpoints.
+The raw TCGA material is available through the [NCI Genomic Data Commons](https://portal.gdc.cancer.gov/), and GTEx source material is available through the [GTEx Portal](https://gtexportal.org/home/). Access to the original source data is subject to the relevant data-provider terms and any applicable institutional restrictions. This repository does not redistribute raw whole-slide images, pathology reports or notes, curated caption/QA datasets, or model checkpoints.
 
-For the Hybrid adaptor, download the required GMM prototype files from the [Llama-slideQA model repository](https://huggingface.co/CNX-PathLLM/Llama-slideQA) and provide their local directory with `--fea_root` or `--proto-root` as appropriate. Patch features must be prepared separately with the [CONCH encoder](https://huggingface.co/MahmoodLab/CONCH) and can be extracted with the preprocessing utilities in [SMMILe](https://github.com/ZeyuGaoAi/SMMILe).
+For the Hybrid adaptor, provide the local GMM prototype directory with `--fea_root` or `--proto-root` as appropriate. Patch features must be prepared separately with the [CONCH encoder](https://huggingface.co/MahmoodLab/CONCH) and can be extracted with the preprocessing utilities in [SMMILe](https://github.com/ZeyuGaoAi/SMMILe).
 
 ## Training
 
