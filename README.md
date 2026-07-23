@@ -8,7 +8,7 @@ Training, evaluation and demonstration code for ALPaCA (Adapting Llama for Patho
 
 The author-developed ALPaCA code in this repository is released under the [MIT License](LICENSE). The bundled third-party Prov-GigaPath and TorchScale source components remain subject to their respective licences; see [Third-party notices](THIRD_PARTY_NOTICES.md).
 
-The fine-tuned checkpoint, **Llama-slideQA**, is available separately at [CNX-PathLLM/Llama-slideQA](https://huggingface.co/CNX-PathLLM/Llama-slideQA). It is subject to the [Llama 3.1 Community License](https://github.com/meta-llama/llama-models/blob/main/models/llama3_1/LICENSE), including its applicable use and redistribution conditions. Users must separately obtain access to the `meta-llama/Llama-3.1-8B-Instruct` base model under Meta's applicable terms.
+The fine-tuned checkpoints, **Llama-slideQA.bin**, **Llama-slideQA-BRCA.bin** and **Llama-slideQA-Morphology.bin**, are available separately at [CNX-PathLLM/Llama-slideQA](https://huggingface.co/CNX-PathLLM/Llama-slideQA). They are subject to the [Llama 3.1 Community License](https://github.com/meta-llama/llama-models/blob/main/models/llama3_1/LICENSE), including its applicable use and redistribution conditions. Users must separately obtain access to the `meta-llama/Llama-3.1-8B-Instruct` base model under Meta's applicable terms.
 
 ALPaCA is for research use only and is not a clinical diagnostic tool.
 
@@ -29,6 +29,8 @@ The following resources are hosted separately from this code repository:
 | Resource | Access |
 | --- | --- |
 | General ALPaCA checkpoint (`Llama-slideQA.bin`) | [CNX-PathLLM/Llama-slideQA](https://huggingface.co/CNX-PathLLM/Llama-slideQA) |
+| Specific Slide-QA (Breast) checkpoint (`Llama-slideQA-BRCA.bin`) | [CNX-PathLLM/Llama-slideQA](https://huggingface.co/CNX-PathLLM/Llama-slideQA) |
+| Specific Slide-QA (Morphology) checkpoint (`Llama-slideQA-Morphology.bin`) | [CNX-PathLLM/Llama-slideQA](https://huggingface.co/CNX-PathLLM/Llama-slideQA) |
 | GMM prototypes | `GMM_feature_extraction/GTEx-TCGA-prototypes/` in this repository |
 | Three-scale CONCH feature example for the GMM demo | `GMM_feature_extraction/src/data/` in this repository |
 | TCGA and GTEx slide metadata used by the original scripts | `dataset_csv/` in this repository |
