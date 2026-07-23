@@ -172,6 +172,10 @@ python demo/single_wsi_demo.py \
 
 The script first tokenises the three feature scales against the selected GMM prototypes, then loads the model and produces a response. Use `--skip-stage1` to reuse an existing GMM feature file. `--mode` selects the prompt format: `open` for free-text QA, `close-mc` for multiple choice and `close-tf` for True/False QA. The GMM feature-generation helper is [`GMM_feature_extraction/src/wsi_single_demo.py`](GMM_feature_extraction/src/wsi_single_demo.py).
 
+## Acknowledgements
+
+We thank the developers of [CLAM](https://github.com/mahmoodlab/clam) and [PANTHER](https://github.com/mahmoodlab/PANTHER) for their open-source contributions to computational pathology.
+
 ## Citation
 
 If you use this code or the accompanying model checkpoint, please cite:
