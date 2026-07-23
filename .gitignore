@@ -1,0 +1,25 @@
+# Model checkpoints, features and derived data
+*.bin
+*.safetensors
+*.pt
+*.pth
+*.ckpt
+*.npy
+*.npz
+*.pkl
+data/
+dataset_csv/
+GMM_feature_extraction/GTEx-TCGA-prototypes/
+demo_out/
+output/
+logs/
+wandb/
+
+# Python and local configuration
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.env
+.DS_Store
